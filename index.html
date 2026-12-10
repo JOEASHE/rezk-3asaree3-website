@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رزق عالسريع — مطعم ساندوتشات وبوكسات في شربين | اطلب أونلاين</title>
+<meta name="description" content="رزق عالسريع — مطعم ساندوتشات وبوكسات في شربين، الدقهلية. كبدة وسجق وكفتة وبوكسات تشبع، توصيل داخل شربين. اطلب أونلاين أو واتساب.">
+<meta property="og:title" content="رزق عالسريع — ساندوتشات وبوكسات في شربين">
+<meta property="og:description" content="اطلب.. كُل.. اشبع.. ع السريع. اطلب أونلاين أو واتساب 01055069027">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/images/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b1a12">
+<link rel="icon" href="favicon.ico">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"رزق عالسريع — Rezk 3asaree3","servesCuisine":"Egyptian sandwiches","telephone":"+201055689618","priceRange":"£","address":{"@type":"PostalAddress","streetAddress":"El-Silk Street, behind the church","addressLocality":"Sherbin","addressRegion":"Dakahlia","addressCountry":"EG"},"openingHours":"Mo-Su 12:00-24:00","hasMenu":{"@type":"Menu","hasMenuSection":[{"@type":"MenuSection","name":"Sandwiches","hasMenuItem":[{"@type":"MenuItem","name":"كبدة","offers":{"@type":"Offer","price":"35","priceCurrency":"EGP"}},{"@type":"MenuItem","name":"سجق","offers":{"@type":"Offer","price":"45","priceCurrency":"EGP"}},{"@type":"MenuItem","name":"كفتة","offers":{"@type":"Offer","price":"45","priceCurrency":"EGP"}},{"@type":"MenuItem","name":"برجر","offers":{"@type":"Offer","price":"65","priceCurrency":"EGP"}},{"@type":"MenuItem","name":"جمبرى","offers":{"@type":"Offer","price":"70","priceCurrency":"EGP"}}]},{"@type":"MenuSection","name":"Boxes","hasMenuItem":[{"@type":"MenuItem","name":"بوكس المعلم","offers":{"@type":"Offer","price":"150","priceCurrency":"EGP"}},{"@type":"MenuItem","name":"بوكس الوحش","offers":{"@type":"Offer","price":"320","priceCurrency":"EGP"}},{"@type":"MenuItem","name":"بوكس القعدة الحلوة","offers":{"@type":"Offer","price":"450","priceCurrency":"EGP"}}]}]}}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#top"><img src="assets/images/logo-transparent.png" alt="رزق عالسريع" class="brand-logo"></a>
+  <nav class="header-actions">
+    <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener">اطلب واتساب</a>
+    <a class="btn btn-ghost-light" data-call href="#">اتصل بينا</a>
+    <button class="btn btn-ghost-light" id="langBtn">EN</button>
+    <button class="btn btn-gold" id="installBtn" style="display:none">ثبّت التطبيق</button>
+  </nav>
+</header>
+
+<div id="closedBanner" class="closed-banner" style="display:none">المطعم قافل دلوقتي — <span id="closedReason"></span></div>
+
+<main id="top">
+  <section id="heroSection" class="hero">
+    <img class="hero-bg" src="assets/images/banner.jpg" alt="" aria-hidden="true">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <img src="assets/images/logo-transparent.png" alt="" aria-hidden="true" class="hero-logo">
+      <h1 id="heroTitle">اطلب.. كُل.. اشبع.. ع السريع</h1>
+      <p id="heroSub"></p>
+      <div class="hero-cta">
+        <a class="btn btn-main" href="#menuSection">شوف المنيو</a>
+        <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener">اطلب واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="marqueeSection" class="marquee"><span id="marqueeText"></span></div>
+
+  <section id="aboutSection" class="section">
+    <h2 class="section-title">عن رزق عالسريع</h2>
+    <p id="aboutText" class="lead"></p>
+  </section>
+
+  <section id="whySection" class="section">
+    <h2 class="section-title">ليه رزق؟</h2>
+    <div id="whyGrid" class="why-grid"></div>
+  </section>
+
+  <section id="offersSection" class="section">
+    <h2 class="section-title">العروض</h2>
+    <div id="offersGrid" class="offers-grid"></div>
+  </section>
+
+  <section id="menuSection" class="section">
+    <h2 class="section-title">المنيو</h2>
+    <input id="menuSearch" class="search-box" type="search" placeholder="دوّر على ساندوتش…">
+    <div id="categoryBar" class="chip-bar"></div>
+    <div id="menuGrid" class="menu-grid"></div>
+  </section>
+
+  <section id="orderSection" class="section order-layout">
+    <div class="cart-panel">
+      <h2 class="section-title">السلة <span id="cartCount" class="badge">٠</span></h2>
+      <div id="cartItems"></div>
+      <div class="promo-row">
+        <input id="promoInput" type="text" placeholder="كود الخصم (جرّب REZK10)" dir="ltr">
+        <button class="btn btn-ghost" id="promoBtn">تطبيق</button>
+      </div>
+      <p id="promoMsg" class="hint"></p>
+      <div class="totals">
+        <p>الفرعي <span id="subTotal">٠جـ</span></p>
+        <p id="discountRow" style="display:none">الخصم <span id="discountVal"></span></p>
+        <p>التوصيل <span id="feeVal">٠جـ</span></p>
+        <p class="grand">الإجمالي <span id="grandTotal">٠جـ</span></p>
+      </div>
+      <label>نوع الطلب
+        <select id="orderType"><option value="delivery">توصيل</option><option value="pickup">استلام من المطعم</option></select>
+      </label>
+      <label>منطقة التوصيل <select id="zoneSelect"></select></label>
+      <label>الاسم <input id="custName" type="text" autocomplete="name"></label>
+      <label>رقم الموبايل <input id="custPhone" type="tel" dir="ltr" autocomplete="tel"></label>
+      <label>العنوان <input id="custAddress" type="text"></label>
+      <label>ملاحظات <input id="custNotes" type="text"></label>
+      <button class="btn btn-main btn-block" id="placeOrderBtn">تأكيد الطلب</button>
+      <button class="btn btn-wa btn-block" id="whatsBtn">أو اطلب واتساب</button>
+    </div>
+    <div class="track-panel">
+      <h2 class="section-title">تتبّع طلبك</h2>
+      <div class="promo-row">
+        <input id="trackInput" type="text" placeholder="RZ-1001" dir="ltr">
+        <button class="btn btn-ghost" id="trackBtn">تتبّع</button>
+      </div>
+      <div id="trackResult"></div>
+    </div>
+  </section>
+
+  <section id="gallerySection" class="section">
+    <h2 class="section-title">المعرض</h2>
+    <div id="galleryGrid" class="gallery-grid"></div>
+  </section>
+
+  <section id="reviewsSection" class="section">
+    <h2 class="section-title">آراء عملائنا</h2>
+    <div id="reviewsGrid" class="reviews-grid"></div>
+    <form class="review-form" onsubmit="return false">
+      <h3>سيب رأيك</h3>
+      <label>اسمك <input id="reviewName" type="text"></label>
+      <label>تقييمك <select id="reviewStars"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
+      <label>رأيك <textarea id="reviewText" rows="3"></textarea></label>
+      <button class="btn btn-main" id="reviewBtn">ابعت رأيك</button>
+    </form>
+  </section>
+
+  <section id="faqSection" class="section">
+    <h2 class="section-title">أسئلة شائعة</h2>
+    <div id="faqList"></div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">الشروط والأحكام</h2>
+    <p id="termsText" class="lead"></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <img src="assets/images/logo-transparent.png" alt="رزق عالسريع" class="brand-logo">
+  <p id="footAddress"></p>
+  <p>ساعات العمل: <span id="footHours"></span></p>
+  <p><a id="footPhone1" dir="ltr" href="#"></a> — <a id="footPhone2" dir="ltr" href="#"></a></p>
+  <p><a id="footFacebook" href="#" target="_blank" rel="noopener">فيسبوك</a> — <a id="mapsLink" href="#" target="_blank" rel="noopener">الاتجاهات على الخريطة</a></p>
+  <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener">اطلب واتساب</a>
+  <p class="admin-line"><a href="#" id="adminLink">الإدارة</a></p>
+</footer>
+
+<!-- Item details popup -->
+<div id="itemModal" class="modal">
+  <div class="modal-card">
+    <button class="modal-x" id="modalClose" aria-label="إغلاق">✕</button>
+    <img id="modalImg" src="" alt="">
+    <h3 id="modalName"></h3>
+    <p id="modalDesc"></p>
+    <div id="modalExtras"></div>
+    <label>ملاحظة على الصنف <input id="modalNote" type="text"></label>
+    <div class="qty-row">
+      <button class="icon-btn" id="qtyMinus" aria-label="أقل">−</button>
+      <span id="modalQty">١</span>
+      <button class="icon-btn" id="qtyPlus" aria-label="أكتر">+</button>
+      <strong id="modalPrice"></strong>
+    </div>
+    <button class="btn btn-main btn-block" id="modalAdd">أضف للسلة</button>
+  </div>
+</div>
+
+<!-- Gallery lightbox (chevrons: prev on the start side in RTL) -->
+<div id="lightbox" class="modal lightbox">
+  <button class="modal-x lb-x" id="lbClose" aria-label="إغلاق">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="السابق">‹</button>
+  <img id="lightboxImg" src="" alt="بوستر رزق عالسريع">
+  <button class="lb-nav lb-next" id="lbNext" aria-label="التالي">›</button>
+  <p id="lightboxCount"></p>
+</div>
+
+<!-- Admin panel -->
+<div id="adminPanel" class="admin">
+  <div class="admin-head">
+    <strong>لوحة تحكم رزق عالسريع</strong>
+    <span id="newOrderBanner" class="new-banner" style="display:none">وصل طلب جديد!</span>
+    <button class="btn btn-ghost-light" id="soundToggle">الصوت: شغال</button>
+    <button class="btn btn-ghost-light" id="previewBtn">معاينة الموقع</button>
+    <button class="btn btn-ghost-light" id="logoutBtn">خروج</button>
+    <button class="icon-btn light" id="adminClose" aria-label="إغلاق">✕</button>
+  </div>
+
+  <div id="pinGate" class="pin-gate">
+    <h3>دخول الإدارة</h3>
+    <input id="pinInput" type="password" inputmode="numeric" dir="ltr" placeholder="PIN">
+    <button class="btn btn-main" id="pinBtn">دخول</button>
+    <p id="pinMsg" class="hint"></p>
+  </div>
+
+  <div id="adminBody" style="display:none">
+    <nav class="admin-tabs">
+      <button class="admin-tab" data-tab="dashboard">الداشبورد</button>
+      <button class="admin-tab" data-tab="orders">الطلبات <span id="ordersBadge" class="badge" style="display:none">٠</span></button>
+      <button class="admin-tab" data-tab="menu">المنيو</button>
+      <button class="admin-tab" data-tab="offers">العروض والأكواد</button>
+      <button class="admin-tab" data-tab="reviews">الآراء</button>
+      <button class="admin-tab" data-tab="reports">التقارير</button>
+      <button class="admin-tab" data-tab="zones">مناطق التوصيل</button>
+      <button class="admin-tab" data-tab="content">إدارة المحتوى</button>
+      <button class="admin-tab" data-tab="settings">الإعدادات</button>
+    </nav>
+
+    <section class="admin-page" id="page-dashboard">
+      <div class="stat-grid">
+        <div class="stat-card">طلبات اليوم<strong id="statToday">٠</strong></div>
+        <div class="stat-card">طلبات معلّقة<strong id="statPending">٠</strong></div>
+        <div class="stat-card">إيراد اليوم<strong id="statRevenue">٠جـ</strong></div>
+        <div class="stat-card">الأكثر طلبًا اليوم<strong id="statTop">—</strong></div>
+      </div>
+      <label class="switch-row"><input type="checkbox" id="shopToggle"> المطعم مفتوح</label>
+      <label>سبب الإغلاق (اختياري) <input id="closeReason" type="text"></label>
+      <h4>أحدث الطلبات</h4>
+      <div id="latestOrders"></div>
+      <div class="row-wrap">
+        <button class="btn btn-ghost" id="demoOrderBtn">إنشاء طلب تجريبي</button>
+        <button class="btn btn-ghost" id="exportBtn">تصدير البيانات JSON</button>
+      </div>
+    </section>
+
+    <section class="admin-page" id="page-orders">
+      <div class="row-wrap">
+        <button class="btn btn-ghost" data-ofilter="all">الكل</button>
+        <button class="btn btn-ghost" data-ofilter="new">جديد</button>
+        <button class="btn btn-ghost" data-ofilter="preparing">قيد التحضير</button>
+        <button class="btn btn-ghost" data-ofilter="ready">جاهز</button>
+        <button class="btn btn-ghost" data-ofilter="done">تم</button>
+        <button class="btn btn-ghost" data-ofilter="cancelled">ملغي</button>
+      </div>
+      <div id="ordersList"></div>
+      <div id="orderDetail"></div>
+    </section>
+
+    <section class="admin-page" id="page-menu">
+      <h4 id="itemFormTitle">صنف جديد</h4>
+      <input type="hidden" id="itemIndex">
+      <div class="form-grid">
+        <label>الاسم بالعربي <input id="itemNameAr" type="text"></label>
+        <label>الاسم بالإنجليزي <input id="itemNameEn" type="text"></label>
+        <label>السعر <input id="itemPrice" type="number" min="0"></label>
+        <label>الفئة <select id="itemCat"></select></label>
+        <label>الصورة <select id="itemImg"></select></label>
+        <label>أو ارفع صورة <input id="itemUpload" type="file" accept="image/*"></label>
+        <label>الوصف بالعربي <input id="itemDescAr" type="text"></label>
+        <label>الوصف بالإنجليزي <input id="itemDescEn" type="text"></label>
+      </div>
+      <div class="row-wrap"><button class="btn btn-main" id="itemSaveBtn">حفظ الصنف</button>
+      <button class="btn btn-ghost" id="itemClearBtn">صنف جديد</button></div>
+      <h4>الأصناف</h4>
+      <div id="adminItems"></div>
+      <h4>الإضافات</h4>
+      <div id="adminExtras"></div>
+      <div class="form-grid">
+        <label>اسم إضافة جديدة <input id="extraNameAr" type="text"></label>
+        <label>سعرها <input id="extraPrice" type="number" min="0"></label>
+      </div>
+      <button class="btn btn-main" id="extraAddBtn">أضف الإضافة</button>
+    </section>
+
+    <section class="admin-page" id="page-offers">
+      <h4>عروض الصفحة الرئيسية</h4>
+      <div id="adminOffers"></div>
+      <div class="form-grid">
+        <label>عنوان عرض جديد <input id="offerTitle" type="text"></label>
+        <label>نص العرض <input id="offerText" type="text"></label>
+        <label>الصورة <select id="offerImg"></select></label>
+        <label>أو ارفع صورة <input id="offerUpload" type="file" accept="image/*"></label>
+      </div>
+      <button class="btn btn-main" id="offerAddBtn">أضف العرض</button>
+      <h4>أكواد الخصم</h4>
+      <div id="adminPromos"></div>
+      <div class="form-grid">
+        <label>الكود <input id="promoCode" type="text" dir="ltr"></label>
+        <label>النوع <select id="promoType"><option value="percent">نسبة ٪</option><option value="fixed">مبلغ ثابت</option></select></label>
+        <label>القيمة <input id="promoValue" type="number" min="0"></label>
+        <label>حد أدنى للطلب <input id="promoMin" type="number" min="0"></label>
+        <label>تاريخ الانتهاء <input id="promoExpiry" type="date"></label>
+      </div>
+      <button class="btn btn-main" id="promoAddBtn">أضف الكود</button>
+    </section>
+
+    <section class="admin-page" id="page-reviews">
+      <h4>آراء العملاء من الموقع</h4>
+      <div id="adminReviews"></div>
+      <h4>تقييمات الطلبات المكتملة</h4>
+      <div id="adminRatings"></div>
+    </section>
+
+    <section class="admin-page" id="page-reports">
+      <div class="row-wrap">
+        <button class="btn btn-ghost" data-rdays="1">اليوم</button>
+        <button class="btn btn-ghost" data-rdays="7">آخر ٧ أيام</button>
+        <button class="btn btn-ghost" data-rdays="30">آخر ٣٠ يوم</button>
+        <button class="btn btn-main" id="csvBtn">تصدير CSV</button>
+      </div>
+      <div id="reportSummary"></div>
+      <div id="reportTable"></div>
+    </section>
+
+    <section class="admin-page" id="page-zones">
+      <div id="adminZones"></div>
+      <div class="form-grid">
+        <label>اسم منطقة جديدة <input id="zoneNameAr" type="text"></label>
+        <label>رسوم التوصيل <input id="zoneFee" type="number" min="0"></label>
+      </div>
+      <button class="btn btn-main" id="zoneAddBtn">أضف المنطقة</button>
+    </section>
+
+    <section class="admin-page" id="page-content">
+      <h4>إظهار / إخفاء الأقسام</h4>
+      <div class="row-wrap">
+        <label><input type="checkbox" data-section-toggle="hero"> Hero</label>
+        <label><input type="checkbox" data-section-toggle="marquee"> الشريط المتحرك</label>
+        <label><input type="checkbox" data-section-toggle="about"> التعريف</label>
+        <label><input type="checkbox" data-section-toggle="why"> ليه رزق</label>
+        <label><input type="checkbox" data-section-toggle="offers"> العروض</label>
+        <label><input type="checkbox" data-section-toggle="gallery"> المعرض</label>
+        <label><input type="checkbox" data-section-toggle="reviews"> الآراء</label>
+        <label><input type="checkbox" data-section-toggle="faq"> الأسئلة</label>
+      </div>
+      <h4>نصوص الموقع</h4>
+      <div class="form-grid">
+        <label>عنوان الـHero (عربي) <input id="cmsHeroAr" type="text"></label>
+        <label>عنوان الـHero (إنجليزي) <input id="cmsHeroEn" type="text"></label>
+        <label>نص الـHero الفرعي (عربي) <input id="cmsHeroSubAr" type="text"></label>
+        <label>نص الـHero الفرعي (إنجليزي) <input id="cmsHeroSubEn" type="text"></label>
+        <label>الشريط المتحرك <input id="cmsMarquee" type="text"></label>
+        <label>نص التعريف (عربي) <textarea id="cmsAboutAr" rows="3"></textarea></label>
+        <label>نص التعريف (إنجليزي) <textarea id="cmsAboutEn" rows="3"></textarea></label>
+        <label>الشروط (عربي) <textarea id="cmsTermsAr" rows="3"></textarea></label>
+        <label>الشروط (إنجليزي) <textarea id="cmsTermsEn" rows="3"></textarea></label>
+      </div>
+      <button class="btn btn-main" id="cmsSaveBtn">حفظ النصوص</button>
+      <h4>ليه رزق</h4>
+      <div id="cmsWhy"></div>
+      <div class="form-grid">
+        <label>عنوان ميزة <input id="whyTitleAr" type="text"></label>
+        <label>نصها <input id="whyTextAr" type="text"></label>
+      </div>
+      <button class="btn btn-main" id="whyAddBtn">أضف ميزة</button>
+      <h4>الأسئلة الشائعة</h4>
+      <div id="cmsFaq"></div>
+      <div class="form-grid">
+        <label>سؤال <input id="faqQAr" type="text"></label>
+        <label>إجابة <input id="faqAAr" type="text"></label>
+      </div>
+      <button class="btn btn-main" id="faqAddBtn">أضف سؤال</button>
+      <h4>معرض البوسترات</h4>
+      <div id="cmsGallery"></div>
+      <label>ارفع بوستر جديد <input id="galleryUpload" type="file" accept="image/*"></label>
+      <h4>ألوان الهوية</h4>
+      <div class="row-wrap">
+        <label>بني <input type="color" id="color-brown"></label>
+        <label>برتقالي <input type="color" id="color-orange"></label>
+        <label>ذهبي <input type="color" id="color-gold"></label>
+        <label>خلفية <input type="color" id="color-cream"></label>
+      </div>
+      <div class="row-wrap">
+        <button class="btn btn-main" id="colorsSaveBtn">حفظ الألوان</button>
+        <button class="btn btn-ghost" id="colorsResetBtn">الألوان الافتراضية</button>
+      </div>
+      <h4>خطر</h4>
+      <button class="btn btn-danger" id="restoreBtn">استعادة كل المحتوى الافتراضي</button>
+    </section>
+
+    <section class="admin-page" id="page-settings">
+      <h4>بيانات المطعم</h4>
+      <div class="form-grid">
+        <label>تليفون ١ <input id="setPhone1" type="tel" dir="ltr"></label>
+        <label>تليفون ٢ <input id="setPhone2" type="tel" dir="ltr"></label>
+        <label>رقم واتساب (بكود الدولة) <input id="setWhatsapp" type="tel" dir="ltr"></label>
+        <label>رابط فيسبوك <input id="setFacebook" type="url" dir="ltr"></label>
+        <label>العنوان <input id="setAddressAr" type="text"></label>
+        <label>رسوم التوصيل الافتراضية <input id="setFee" type="number" min="0"></label>
+        <label>توصيل مجاني فوق <input id="setFreeOver" type="number" min="0"></label>
+        <label>ساعات العمل <input id="setHours" type="text" dir="ltr"></label>
+        <label>وقت التحضير (دقيقة) <input id="setPrep" type="number" min="5"></label>
+      </div>
+      <button class="btn btn-main" id="settingsSaveBtn">حفظ الإعدادات</button>
+      <h4>تغيير الرقم السري</h4>
+      <p id="pinChangeMsg" class="hint"></p>
+      <div class="form-grid">
+        <label>رقم سري جديد (٤–٨ أرقام) <input id="newPin" type="password" inputmode="numeric" dir="ltr"></label>
+      </div>
+      <div class="row-wrap">
+        <button class="btn btn-main" id="changePinBtn">تغيير الرقم السري</button>
+        <button class="btn btn-ghost" id="exportBtn2">تصدير نسخة احتياطية JSON</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="js/config.js"></script>
+<script src="js/store.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
